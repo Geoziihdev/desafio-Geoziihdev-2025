@@ -1,0 +1,28 @@
+class AbrigoAnimais {
+  constructor() {
+  
+    this.animais = {
+      rex: { tipo: 'cão', brinquedo: ['RATO', 'BOLA'] },
+      Mimi: {tipo: 'gato', brinquedo: ['BOLA', 'LASER'] },
+      Fofo: {tipo: 'gato', brinquedo: ['BOLA', 'RATO', 'LASER' ]},
+       Zero: { tipo: 'gato', brinquedos: ['RATO', 'BOLA'] },
+      Bola: { tipo: 'cão', brinquedos: ['CAIXA', 'NOVELO'] },
+      Bebe: { tipo: 'cão', brinquedos: ['LASER', 'RATO', 'BOLA'] },
+      Loco: { tipo: 'jabuti', brinquedos: ['SKATE', 'RATO'] }
+    };
+    this.limiteAnimais = 3; 
+  }
+
+  encontraPessoas(brinquedosPessoa1, brinquedosPessoa2, ordemAnimais) {
+    const pessoa1 = brinquedosPessoa1.split(',').map(b => b.trim().toUpperCase());
+    const pessoa2 = brinquedosPessoa2.split(',').map(b => b.trim().toUpperCase());
+    const animaisOrdem = ordemAnimais.split(',').map(a => a.trim());
+
+    const todosBrinquedos = [...pessoa1, ...pessoa2];
+    if (todosBrinquedos.length !== new Set(todosBrinquedos).size) {
+      return { erro: 'Brinquedo inválido' };
+    }
+  }
+}
+
+export { AbrigoAnimais as AbrigoAnimais };
