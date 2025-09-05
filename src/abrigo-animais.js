@@ -36,7 +36,7 @@ class AbrigoAnimais {
     const resultado = [];
 
      const atendeBrinquedos = (brinquedosPessoa, brinquedosAnimal, tipoAnimal) => {
-      if (tipoAnimal === 'jabuti') return true; // Loco aceita qualquer ordem
+      if (tipoAnimal === 'jabuti') return true; 
       let index = 0;
       for (const b of brinquedosPessoa) {
         if (b === brinquedosAnimal[index]) index++;
