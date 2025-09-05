@@ -34,7 +34,20 @@ class AbrigoAnimais {
     let contagemPessoa2 = 0;
     const animaisAdotados = [];
     const resultado = [];
-    
+
+     const atendeBrinquedos = (brinquedosPessoa, brinquedosAnimal, tipoAnimal) => {
+      if (tipoAnimal === 'jabuti') return true; // Loco aceita qualquer ordem
+      let index = 0;
+      for (const b of brinquedosPessoa) {
+        if (b === brinquedosAnimal[index]) index++;
+        if (index === brinquedosAnimal.length) return true;
+      }
+      return false;
+    };
+
+    for (const nomeAnimal of animaisOrdem) {
+      const animal = this.animais[nomeAnimal];
+      
   }
 }
 
