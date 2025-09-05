@@ -22,6 +22,19 @@ class AbrigoAnimais {
     if (todosBrinquedos.length !== new Set(todosBrinquedos).size) {
       return { erro: 'Brinquedo inválido' };
     }
+
+     if (animaisOrdem.length !== new Set(animaisOrdem).size) {
+      return { erro: 'Animal inválido' };
+    }
+    for (const animal of animaisOrdem) {
+      if (!this.animais[animal]) return { erro: 'Animal inválido' };
+    }
+
+    let contagemPessoa1 = 0;
+    let contagemPessoa2 = 0;
+    const animaisAdotados = [];
+    const resultado = [];
+    
   }
 }
 
