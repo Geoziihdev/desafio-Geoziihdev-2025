@@ -42,6 +42,36 @@ const testes = [
     descricao: 'Jabuti Loco com outro animal adotado',
     entrada: ['RATO,BOLA,SKATE', 'RATO,BOLA,SKATE', 'Rex,Loco'],
     esperado: { lista: ['Loco - pessoa 1', 'Rex - pessoa 1'] }
+  },
+   {
+    descricao: 'Nenhum brinquedo suficiente para adoção',
+    entrada: ['LASER', 'RATO', 'Rex'],
+    esperado: { lista: ['Rex - abrigo'] }
+  },
+  {
+    descricao: 'Pessoa tenta adotar mais de três animais',
+    entrada: ['RATO,BOLA,LASER,CAIXA', 'RATO,BOLA,LASER,CAIXA', 'Rex,Bola,Bebe,Zero,Mimi'],
+    esperado: { lista: ['Rex - pessoa 1', 'Bola - pessoa 1', 'Bebe - pessoa 1', 'Zero - pessoa 2', 'Mimi - pessoa 2'] }
+  },
+  {
+    descricao: 'Animal com brinquedos em ordem diferente para pessoa',
+    entrada: ['BOLA,RATO', 'RATO,BOLA', 'Rex'],
+    esperado: { lista: ['Rex - pessoa 2'] }
+  },
+  {
+    descricao: 'Todos os animais vão para abrigo',
+    entrada: ['LASER', 'NOVELO', 'Rex,Fofo,Bola'],
+    esperado: { lista: ['Bola - abrigo', 'Fofo - abrigo', 'Rex - abrigo'] }
+  },
+  {
+    descricao: 'Loco com outro animal já adotado',
+    entrada: ['RATO,BOLA', 'RATO,BOLA', 'Rex,Loco'],
+    esperado: { lista: ['Loco - pessoa 1', 'Rex - pessoa 1'] }
+  },
+  {
+    descricao: 'Animal repetido na ordem',
+    entrada: ['RATO,BOLA', 'RATO,BOLA', 'Rex,Rex'],
+    esperado: { erro: 'Animal inválido' }
   }
 ];
 
