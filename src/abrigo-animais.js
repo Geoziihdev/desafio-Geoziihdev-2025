@@ -47,7 +47,47 @@ class AbrigoAnimais {
 
     for (const nomeAnimal of animaisOrdem) {
       const animal = this.animais[nomeAnimal];
-      
+
+      let p1Pode = contagemPessoa1 < this.limiteAnimais &&
+                   atendeBrinquedos(pessoa1, animal.brinquedos, animal.tipo);
+      let p2Pode = contagemPessoa2 < this.limiteAnimais &&
+                   atendeBrinquedos(pessoa2, animal.brinquedos, animal.tipo);
+
+      if (animal.tipo === 'jabuti' && animaisAdotados.length === 0) {
+        p1Pode = false;
+        p2Pode = false;
+      }
+
+      let dono = 'abrigo';
+      if (animal.tipo === 'gato') {
+        if (p1Pode && !p2Pode) {
+          dono = 'pessoa 1';
+          contagemPessoa1++;
+          animaisAdotados.push(nomeAnimal);
+        } else if (!p1Pode && p2Pode) {
+          dono = 'pessoa 2';
+          contagemPessoa2++;
+          animaisAdotados.push(nomeAnimal);
+        } 
+      } else { 
+        if (p1Pode && !p2Pode) {
+          dono = 'pessoa 1';
+          contagemPessoa1++;
+          animaisAdotados.push(nomeAnimal);
+        } else if (!p1Pode && p2Pode) {
+          dono = 'pessoa 2';
+          contagemPessoa2++;
+          animaisAdotados.push(nomeAnimal);
+        } else if (p1Pode && p2Pode) {
+          dono = 'abrigo';
+        }
+      }
+
+      resultado.push(`${nomeAnimal} - ${dono}`);
+    }
+
+    resultado.sort();
+    return { lista: resultado };
   }
 }
 
