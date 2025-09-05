@@ -18,10 +18,9 @@ class AbrigoAnimais {
     const pessoa2 = brinquedosPessoa2.split(',').map(b => b.trim().toUpperCase());
     const animaisOrdem = ordemAnimais.split(',').map(a => a.trim());
 
-    const todosBrinquedos = [...pessoa1, ...pessoa2];
-    if (todosBrinquedos.length !== new Set(todosBrinquedos).size) {
-      return { erro: 'Brinquedo inválido' };
-    }
+   if (pessoa1.length !== new Set(pessoa1).size || pessoa2.length !== new Set(pessoa2).size) {
+  return { erro: 'Brinquedo inválido' };
+}
 
      if (animaisOrdem.length !== new Set(animaisOrdem).size) {
       return { erro: 'Animal inválido' };
