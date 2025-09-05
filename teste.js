@@ -7,3 +7,6 @@ console.log(resultado);
 
 resultado = abrigo.encontraPessoas('CAIXA,RATO','RATO,BOLA','Lulu');
 console.log('Teste 2:', resultado);
+
+resultado = abrigo.encontraPessoas('RATO,BOLA,RATO','NOVELO,LASER','Rex,Fofo');
+console.log('Teste 3:', resultado);
