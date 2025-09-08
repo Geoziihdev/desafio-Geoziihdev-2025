@@ -1,92 +1,91 @@
-class AbrigoAnimais {
-  constructor() {
+const animais = {
+  Rex: { tipo: 'cão', brinquedos: ['RATO','BOLA'] },
+  Mimi: { tipo: 'gato', brinquedos: ['BOLA','LASER'] },
+  Fofo: { tipo: 'gato', brinquedos: ['BOLA','RATO','LASER'] },
+  Zero: { tipo: 'gato', brinquedos: ['RATO','BOLA'] },
+  Bola: { tipo: 'cão', brinquedos: ['CAIXA','NOVELO'] },
+  Bebe: { tipo: 'cão', brinquedos: ['LASER','RATO','BOLA'] },
+  Loco: { tipo: 'jabuti', brinquedos: ['SKATE','RATO'] }
+};
+
+const todosBrinquedos = ['RATO','BOLA','LASER','CAIXA','NOVELO','SKATE'];
+
+function validarEntrada(brinquedosStr, ordemAnimaisStr) {
+  const brinquedos = brinquedosStr.split(',');
   
-     this.animais = {
-      Rex: { tipo: 'cão', brinquedos: ['RATO', 'BOLA'] },
-      Mimi: { tipo: 'gato', brinquedos: ['BOLA', 'LASER'] },
-      Fofo: { tipo: 'gato', brinquedos: ['BOLA', 'RATO', 'LASER'] },
-      Zero: { tipo: 'gato', brinquedos: ['RATO', 'BOLA'] },
-      Bola: { tipo: 'cão', brinquedos: ['CAIXA', 'NOVELO'] },
-      Bebe: { tipo: 'cão', brinquedos: ['LASER', 'RATO', 'BOLA'] },
-      Loco: { tipo: 'jabuti', brinquedos: ['SKATE', 'RATO'] }
-    };
-    this.limiteAnimais = 3; 
+  const duplicados = brinquedos.filter((item, i, arr) => arr.indexOf(item) !== i);
+  if (duplicados.length > 0) return { erro: 'Brinquedo inválido' };
+
+  for (const b of brinquedos) {
+    if (!todosBrinquedos.includes(b)) return { erro: 'Brinquedo inválido' };
   }
 
-  encontraPessoas(brinquedosPessoa1, brinquedosPessoa2, ordemAnimais) {
-    const pessoa1 = brinquedosPessoa1.split(',').map(b => b.trim().toUpperCase());
-    const pessoa2 = brinquedosPessoa2.split(',').map(b => b.trim().toUpperCase());
-    const animaisOrdem = ordemAnimais.split(',').map(a => a.trim());
+  for (const animal of ordemAnimaisStr.split(',')) {
+    if (!animais[animal]) return { erro: 'Animal inválido' };
+  }
 
-   if (pessoa1.length !== new Set(pessoa1).size || pessoa2.length !== new Set(pessoa2).size) {
-  return { erro: 'Brinquedo inválido' };
+  return null;
 }
 
-     if (animaisOrdem.length !== new Set(animaisOrdem).size) {
-      return { erro: 'Animal inválido' };
+function pessoaPodeAdotar(animal, brinquedosPessoa, adotados) {
+  const bAnimal = animal.brinquedos;
+
+  if (animal.tipo === 'gato') {
+
+    let index = 0;
+    for (const b of brinquedosPessoa) {
+      if (b === bAnimal[index]) index++;
+      if (index === bAnimal.length) return true;
     }
-    for (const animal of animaisOrdem) {
-      if (!this.animais[animal]) return { erro: 'Animal inválido' };
+    return false;
+  }
+
+  if (animal.tipo === 'cão') {
+    let i = 0;
+    for (const b of brinquedosPessoa) {
+      if (b === bAnimal[i]) i++;
     }
+    return i === bAnimal.length;
+  }
 
-    let contagemPessoa1 = 0;
-    let contagemPessoa2 = 0;
-    const animaisAdotados = [];
-    const resultado = [];
+  if (animal.tipo === 'jabuti') {
+    return Object.values(adotados).some(qt => qt > 0);
+  }
 
-     const atendeBrinquedos = (brinquedosPessoa, brinquedosAnimal, tipoAnimal) => {
-      if (tipoAnimal === 'jabuti') return true; 
-      let index = 0;
-      for (const b of brinquedosPessoa) {
-        if (b === brinquedosAnimal[index]) index++;
-        if (index === brinquedosAnimal.length) return true;
+  return false;
+}
+class AbrigoAnimais {
+  encontraPessoas(brinquedos1Str, brinquedos2Str, ordemAnimaisStr) {
+    const err1 = validarEntrada(brinquedos1Str, ordemAnimaisStr);
+    const err2 = validarEntrada(brinquedos2Str, ordemAnimaisStr);
+    if (err1) return err1;
+    if (err2) return err2;
+
+    const lista = [];
+    const p1 = brinquedos1Str.split(',');
+    const p2 = brinquedos2Str.split(',');
+    const adotados = { 'pessoa 1': 0, 'pessoa 2': 0 };
+
+    for (const nomeAnimal of ordemAnimaisStr.split(',')) {
+      const animal = animais[nomeAnimal];
+      const podeP1 = adotados['pessoa 1'] < 3 && pessoaPodeAdotar(animal, p1, adotados);
+      const podeP2 = adotados['pessoa 2'] < 3 && pessoaPodeAdotar(animal, p2, adotados);
+
+      if (podeP1 && !podeP2) { 
+        lista.push(`${nomeAnimal} - pessoa 1`); 
+        adotados['pessoa 1']++; 
       }
-      return false;
-    };
-
-    for (const nomeAnimal of animaisOrdem) {
-      const animal = this.animais[nomeAnimal];
-
-      let p1Pode = contagemPessoa1 < this.limiteAnimais &&
-                   atendeBrinquedos(pessoa1, animal.brinquedos, animal.tipo);
-      let p2Pode = contagemPessoa2 < this.limiteAnimais &&
-                   atendeBrinquedos(pessoa2, animal.brinquedos, animal.tipo);
-
-      if (animal.tipo === 'jabuti' && animaisAdotados.length === 0) {
-        p1Pode = false;
-        p2Pode = false;
+      else if (!podeP1 && podeP2) { 
+        lista.push(`${nomeAnimal} - pessoa 2`); 
+        adotados['pessoa 2']++; 
       }
-
-      let dono = 'abrigo';
-      if (animal.tipo === 'gato') {
-        if (p1Pode && !p2Pode) {
-          dono = 'pessoa 1';
-          contagemPessoa1++;
-          animaisAdotados.push(nomeAnimal);
-        } else if (!p1Pode && p2Pode) {
-          dono = 'pessoa 2';
-          contagemPessoa2++;
-          animaisAdotados.push(nomeAnimal);
-        } 
-      } else { 
-        if (p1Pode && !p2Pode) {
-          dono = 'pessoa 1';
-          contagemPessoa1++;
-          animaisAdotados.push(nomeAnimal);
-        } else if (!p1Pode && p2Pode) {
-          dono = 'pessoa 2';
-          contagemPessoa2++;
-          animaisAdotados.push(nomeAnimal);
-        } else if (p1Pode && p2Pode) {
-          dono = 'abrigo';
-        }
+      else { 
+        lista.push(`${nomeAnimal} - abrigo`); 
       }
-
-      resultado.push(`${nomeAnimal} - ${dono}`);
     }
 
-    resultado.sort();
-    return { lista: resultado };
+    lista.sort();
+    return { lista };
   }
 }
 
