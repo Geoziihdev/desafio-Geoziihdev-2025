@@ -28,4 +28,13 @@ describe('Abrigo de Animais', () => {
       expect(resultado.lista.length).toBe(4);
       expect(resultado.erro).toBeFalsy();
   });
+
+  test('Dois tentam adotar o mesmo gato', () => {
+    const resultado = new AbrigoAnimais().encontraPessoas(
+     'BOLA,LASER', 'BOLA,LASER', 'Mimi');
+
+     expect(resultado.lista[0]).toBe('Mimi - abrigo');
+     expect(resultado.lista.length).toBe(1);
+     expect(resultado.erro).toBeFalsy();
+  });
 });
